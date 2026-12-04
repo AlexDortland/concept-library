@@ -6,3 +6,4 @@ Concept-intro's gemaakt met de skill `concept-intro` (`cintro`). Elk bestand sta
 |---|---|---|---|---|
 | 2026-11-25 | [Viable System Model](intro/2026-11-25-viable-system-model.html) | Organisatie & sturing | MORA (referentiearchitectuur), bellwethers, recursie in C | in studie |
 | 2026-11-30 | [Stermodel](intro/2026-11-30-stermodel.html) | Data & BI | ERD, beschouwingsniveaus, structs/pointers in C | in studie |
+| 2026-12-04 | [Eduwallet](intro/2026-12-04-eduwallet.html) | Onderwijs & digitale identiteit | centrale voorziening/synchronisatie (DUO), ABB/SBB, pointer in C, MORA | in studie |
