@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="generator" content="openklap.py 1.6.0"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HERM</title><style>
+:root{
+  --bg:#faf9f5; --panel:#ffffff; --panel-soft:#f2f0e9;
+  --ink:#1f1e1d; --ink-soft:#3d3929; --muted:#73716a;
+  --line:#e5e3da; --line-strong:#d4d1c5;
+  --accent:#c96442; --accent-soft:#f7ede7; --accent-ink:#9c4a2f;
+  --term:#B5502F; --link:#1a5fb4;
+  --ok:#2c7a52; --ok-bg:#e9f3ec;
+  --warn:#9a6a16; --warn-bg:#faf3e1;
+  --bad:#b23b3b; --bad-bg:#f9ebea;
+  --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+  --sans:"Segoe UI",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--link)}
+h1{font-size:31px;font-weight:650;letter-spacing:-.012em;margin:.35em 0 .3em;line-height:1.25}
+header.cover{background:linear-gradient(180deg,#f6f4ec,var(--bg));border-bottom:1px solid var(--line);padding:40px 0 28px}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;color:var(--accent-ink)}
+.lede{max-width:70ch;font-size:17px;color:var(--ink-soft);margin:.4em 0}
+.meta{font-size:13px;color:var(--muted);margin-top:.6em}
+main{padding-top:24px;padding-bottom:40px}
+.toc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 20px;margin-bottom:22px}
+.toc-h{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-ink);margin-bottom:6px}
+.toc ol{columns:2;column-gap:32px;margin:0;padding-left:1.3em}
+.toc li{margin:.15em 0;break-inside:avoid}
+details{border-radius:12px}
+summary{cursor:pointer;list-style:none;position:relative;padding-left:22px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";position:absolute;left:2px;top:0;color:var(--accent);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){summary::before{transition:none}}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+details.sec{background:var(--panel);border:1px solid var(--line);margin:0 0 14px;padding:14px 18px;scroll-margin-top:16px}
+details.sec[open]{border-left:3px solid var(--accent)}
+details.sec>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+details.sec>summary::before{top:4px}
+details.sec>summary h2{font-size:19px;font-weight:620;margin:0;display:inline}
+.small{font-size:13px;color:var(--muted)}
+.nr{font-variant-numeric:tabular-nums;color:var(--accent-ink);margin-right:.2em}
+.sk{display:inline;font:inherit;margin:0}
+details.sec>.body{padding:10px 0 4px 22px}
+details.sub{background:var(--panel-soft);border:1px solid var(--line);margin:8px 0;padding:8px 14px}
+details.sub>summary{font-weight:560}
+details.sub>.body{padding:6px 0 2px 20px}
+details.sub details.sub{background:#f8f7f2}
+details.sub details.sub details.sub{background:var(--panel)}
+.body p{margin:.45em 0}
+.body ul{margin:.4em 0;padding-left:1.2em}
+.body li{margin:.35em 0}
+blockquote{margin:.5em 0;padding:8px 14px;border-left:3px solid var(--line-strong);background:var(--panel);border-radius:0 8px 8px 0;color:var(--ink-soft)}
+.vraag{background:var(--panel-soft);border-radius:10px;padding:8px 16px}
+.vraag p{margin:.45em 0}
+.vraag ul{margin:.2em 0 .4em;padding-left:1.4em}
+.vraag ul ul{list-style:circle}
+.vraag li{margin:.2em 0}
+.callout{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--accent-soft)}
+.callout .tag{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--accent-ink)}
+.callout.ok{background:var(--ok-bg);border-color:#cfe5d6}.callout.ok .tag{color:var(--ok)}
+.callout.warn{background:var(--warn-bg);border-color:#efe0b8}.callout.warn .tag{color:var(--warn)}
+.callout.bad{background:var(--bad-bg);border-color:#efcfcc}.callout.bad .tag{color:var(--bad)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 10px;border:1px solid;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:#bcdcc6}
+.pill.ok2{color:#3f7a2c;background:#eef5e4;border-color:#cfe3b9}
+.pill.warn{color:var(--warn);background:var(--warn-bg);border-color:#ead6a2}
+.pill.bad{color:var(--bad);background:var(--bad-bg);border-color:#e8c2bf}
+.pill.neutral{color:var(--muted);background:var(--panel-soft);border-color:var(--line-strong)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--panel-soft);font-weight:600}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:.9em}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--ink-soft);font-size:14px;scroll-margin-top:16px}
+footer h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent-ink);margin:.2em 0}
+#begrippen{margin:10px 0 80px}
+.fold-controls{position:fixed;right:16px;bottom:16px;display:flex;gap:6px;z-index:50}
+.fold-controls button{font:inherit;font-size:13px;background:var(--panel);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:0 2px 8px rgba(31,30,29,.08)}
+.fold-controls button:hover{border-color:var(--accent)}
+.fold-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.toc ol{columns:1}.wrap{padding:0 14px}details.sec>.body,details.sub>.body{padding-left:8px}h1{font-size:25px}}
+/* ── C4: begrippen, tooltip en popup (letterlijk) ── */
+.term{font:inherit;color:var(--term);text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+.term:focus-visible{outline:2px solid var(--term);outline-offset:2px;border-radius:2px}
+.term-tip{position:absolute;z-index:100;display:none;max-width:340px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(31,30,29,.12);font-size:14px;line-height:1.5}
+.term-tip.open{display:block}
+.term-tip p{margin:.3rem 0}
+.term-tip .kort{color:var(--ink-soft)}
+.voluit{color:var(--muted);font-weight:400}
+.meer-info,.naar-begrip{color:var(--link);background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+dialog.term-dialog{width:min(640px,92vw);max-height:80vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);overflow:hidden}
+dialog.term-dialog::backdrop{background:rgba(31,30,29,.35)}
+.term-dialog .dlg-head{display:flex;justify-content:flex-end;padding:6px 10px;border-bottom:1px solid var(--line)}
+.term-dialog .dlg-close{background:none;border:0;font-size:18px;cursor:pointer;color:var(--muted)}
+.term-dialog .dlg-body{padding:18px 24px 22px;overflow-y:auto;max-height:calc(80vh - 48px)}
+.term-dialog h3{margin:0 0 .6rem}
+.term-dialog h4{margin:1rem 0 .2rem;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink)}
+.term-dialog p{margin:.2rem 0}
+@media (prefers-reduced-motion:no-preference){.term-tip.open{animation:tipIn .12s ease-out}@keyframes tipIn{from{opacity:0}to{opacity:1}}}
+.begrip-item{border-left:3px solid var(--accent);scroll-margin-top:16px}
+.vk-lijst{margin:.2em 0 .9em;padding-left:1.2em}
+.vk-lijst li{margin:.35em 0;border-radius:6px}
+.naar-voorkomen{color:var(--link)}
+.vk-n,.vk-pad{color:var(--muted);font-size:13px}
+.term-dialog .vk-pad{margin-bottom:.15rem}
+@media (prefers-reduced-motion:no-preference){
+  .begrip-item.flash{animation:flashRand 1.8s ease-out}
+  .vk-lijst li.flash,.term.flash{animation:flashVlak 2.2s ease-out}
+  @keyframes flashRand{0%,30%{box-shadow:0 0 0 3px var(--term)}100%{box-shadow:0 0 0 3px transparent}}
+  @keyframes flashVlak{0%,40%{background:var(--accent-soft)}100%{background:transparent}}
+}
+@media (prefers-reduced-motion:reduce){.flash{outline:2px solid var(--term);outline-offset:2px}}
+</style></head><body>
+<header class="cover"><div class="wrap"><div class="eyebrow">Concept-intro · Referentiearchitectuur hoger onderwijs · 2026-12-08</div><h1>HERM — Higher Education Reference Models</h1><p class="lede"><span class="term" tabindex="0" data-term="herm" data-context="Het onderwerp van deze intro, in één zin samengevat.">HERM</span> is een internationale familie referentiemodellen die beschrijft wat een hogeronderwijsinstelling doet, welke data ze gebruikt en welke IT dat ondersteunt. Denk aan <span class="term" tabindex="0" data-term="mora" data-context="Dient als belangrijkste anker: dezelfde rol als sectorreferentie, maar dan voor het mbo in Nederland.">MORA</span>, maar dan mondiaal, voor hbo/wo en opgebouwd rond <span class="term" tabindex="0" data-term="capability" data-context="Het organiserende principe van HERM; alles hangt eraan op.">capabilities</span>.</p><div class="meta">Versie 1 · 2026-12-08 · gebaseerd op publieke pagina's (de ZIP-download is alleen voor leden)</div></div></header>
+<main class="wrap"><nav class="toc"><div class="toc-h">Inhoud</div><ol><li><a href="#s-vraag">De vraag</a></li><li><a href="#s-1">Kern</a></li><li><a href="#s-2">Anker: MORA + ArchiMate</a></li><li><a href="#s-3">Herkomst</a></li><li><a href="#s-4">Business Reference Model</a></li><li><a href="#s-5">Data Reference Model</a></li><li><a href="#s-6">ARM en TRM</a></li><li><a href="#s-7">Uitgewerkt voorbeeld</a></li><li><a href="#s-8">Toegang en licentie</a></li><li><a href="#s-9">Valkuilen</a></li><li><a href="#s-10">Wat kun je ermee?</a></li><li><a href="#s-11">Verder leren</a></li><li><a href="#bronnen">Bronnen</a></li><li><a href="#begrippen">Begrippen</a></li></ol></nav><details class="sec" open id="s-vraag"><summary><h2>De vraag</h2><span class="small">letterlijk zoals gesteld — over HERM (Higher Education Reference Models)</span></summary><div class="body"><div class="vraag"><p>Kun je op basis van de download en hun publieke pagina's een cintro maken?</p></div></div></details><details class="sec" open id="s-1"><summary><h2><span class="term" tabindex="0" data-term="herm" data-context="Gepresenteerd als geheel van modellen met capabilities als ruggengraat.">HERM</span> beschrijft het hoger onderwijs als een set <span class="term" tabindex="0" data-term="capability" data-context="De kerneenheid waarin HERM de instelling beschrijft.">capabilities</span>, met daaronder data-, applicatie- en technologiemodellen</h2><span class="pill ok">kern</span></summary><div class="body"><p><span class="term" tabindex="0" data-term="herm" data-context="Gebruikt als vertrekpunt dat een instelling aanpast in plaats van zelf te maken.">HERM</span> geeft je een kant-en-klare, sectorbrede beschrijving van een universiteit of hogeschool. Je hoeft niet bij nul te beginnen: je neemt het model over, past het aan en gebruikt het als gemeenschappelijke taal.</p><style>
+.dgwrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#fdfcf9}
+svg.dg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--sans)}
+svg.dg .nd{fill:#fff;stroke:#d4d1c5;stroke-width:1.2}
+svg.dg .nd.kern{stroke:#c96442;stroke-width:1.8}
+svg.dg .nd.anker{fill:#f6f5f0;stroke-dasharray:4 3}
+svg.dg .nd.accent{fill:#f7ede7;stroke:#c96442}
+svg.dg .vis{fill:none;stroke-linecap:round}
+svg.dg .hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
+svg.dg .el{cursor:pointer;transition:opacity .12s}
+svg.dg .el:focus{outline:none}
+svg.dg .el:focus-visible .nd,svg.dg .el:focus-visible .vis{filter:drop-shadow(0 0 2px #1a5fb4)}
+svg.dg.focus .el:not(.hl){opacity:.13}
+svg.dg .colh{font-size:10.5px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;fill:#9c4a2f}
+svg.dg .nt{font-size:13px;font-weight:650;fill:#1f1e1d}
+svg.dg .nm,.dg-leg .nm{font-size:11px;fill:#5f5d55}
+svg.dg .elab{font-size:10.5px;fill:#5f5d55;text-anchor:middle;paint-order:stroke;stroke:#fdfcf9;stroke-width:4px}
+svg.dg .bdg{font-size:10.5px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+.dg-leg{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 4px;font-family:var(--sans)}
+.dg-tip{position:absolute;z-index:120;display:none;max-width:420px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:10px 13px;box-shadow:0 8px 28px rgba(31,30,29,.16);font-size:13.5px;line-height:1.5}
+.dg-tip.open{display:block}.dg-tip strong{display:block;margin-bottom:4px}.dg-tip p{margin:.25rem 0}
+.dg-tip .dg-hint{color:var(--muted);font-size:11.5px;margin-top:6px}
+.leesvb{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:8px 14px;margin:8px 0}
+.leesvb h4{margin:.2rem 0 .3rem;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink)}
+.leesvb ul{list-style:none;padding-left:0}.leesvb li{padding-left:26px;position:relative;margin:.35em 0}
+.bdg-i{position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px}
+</style><script>
+(function () {
+  const ent = {'&': '&amp;', '<': '&lt;', '>': '&gt;'};
+  const esc = s => String(s ?? '').replace(/[&<>]/g, c => ent[c]);
+  const tip = document.createElement('div');
+  tip.className = 'dg-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  let pinned = null; const sel = 'svg.dg .el';
+  function fill(el) {
+    const ps = (el.dataset.tb || '').split(' | ').filter(Boolean);
+    tip.innerHTML = '<strong>' + esc(el.dataset.tt) + '</strong>' + ps.map(p => '<p>' + esc(p) + '</p>').join('') +
+      '<p class=dg-hint>' + (pinned ? 'vastgezet · Esc of klik ernaast om te sluiten' : 'klik om vast te zetten') + '</p>';
+  }
+  function place(x, y) {
+    const r = tip.getBoundingClientRect(); let l = x + 16, t = y + 16;
+    if (l + r.width > innerWidth - 8) l = Math.max(8, x - r.width - 16);
+    if (t + r.height > innerHeight - 8) t = Math.max(8, y - r.height - 16);
+    tip.style.left = l + scrollX + 'px'; tip.style.top = t + scrollY + 'px';
+  }
+  function clearAll() { document.querySelectorAll('svg.dg.focus').forEach(s => { s.classList.remove('focus'); s.querySelectorAll('.el.hl').forEach(x => x.classList.remove('hl')); }); }
+  function highlight(el) {
+    clearAll(); const svg = el.closest('svg.dg'); const h = (el.dataset.h || '').split(' ').filter(Boolean); if (!svg || !h.length) return;
+    svg.classList.add('focus');
+    svg.querySelectorAll('.el').forEach(x => { const g = (x.dataset.g || '').split(' '); if (x === el || h.some(k => g.includes(k))) x.classList.add('hl'); });
+  }
+  function show(el, x, y) { fill(el); tip.classList.add('open'); place(x, y); highlight(el); }
+  function hide() { tip.classList.remove('open'); clearAll(); }
+  const at = el => { const r = el.getBoundingClientRect(); return [r.left + 10, r.bottom - 6]; };
+  document.addEventListener('pointerover', e => { if (pinned || e.pointerType === 'touch') return; const el = e.target.closest(sel); if (el) show(el, e.clientX, e.clientY); });
+  document.addEventListener('pointermove', e => { if (pinned) return; const el = e.target.closest(sel); if (el && tip.classList.contains('open')) place(e.clientX, e.clientY); });
+  document.addEventListener('pointerout', e => { if (pinned) return; const el = e.target.closest(sel); if (el && !e.relatedTarget?.closest?.(sel)) hide(); });
+  document.addEventListener('click', e => {
+    const el = e.target.closest(sel);
+    if (el) { pinned = el; show(el, e.clientX, e.clientY); return; }
+    if (pinned && !e.target.closest('.dg-tip')) { pinned = null; hide(); }
+  });
+  document.addEventListener('focusin', e => { const el = e.target.closest?.(sel); if (el && !pinned && el.matches(':focus-visible')) show(el, ...at(el)); });
+  document.addEventListener('focusout', e => { if (!pinned && e.target.closest?.(sel) && !e.relatedTarget?.closest?.(sel)) hide(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { pinned = null; hide(); return; }
+    const el = e.target.closest?.(sel);
+    if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pinned = el; show(el, ...at(el)); }
+  });
+})();
+</script><p class='small'>Beweeg over de blokken en lijnen voor uitleg; klik om de uitleg vast te zetten.</p><svg class='dg-leg' viewBox='0 0 640 60' role='img' aria-label='Legenda'><path d='M10,16 L60,16' stroke='#2c7a52' stroke-width='2.6' fill='none'/><text x='72' y='20' class='nm'>stuurt / bepaalt prioriteit</text><path d='M10,42 L60,42' stroke='#8a877c' stroke-width='2.6' fill='none' stroke-dasharray='7 5'/><text x='72' y='46' class='nm'>structurele afhankelijkheid</text></svg><div class='dgwrap'><svg class='dg' viewBox='0 0 1000 140' role='group' aria-label='De HERM-modellen per architectuurlaag'><defs><marker id='ah140477431818368' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' markerUnits='userSpaceOnUse' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#73716a'/></marker></defs><text x='28' y='22' class='colh'>1 · strategie</text><text x='228' y='22' class='colh'>2 · business</text><text x='428' y='22' class='colh'>3 · data</text><text x='628' y='22' class='colh'>4 · applicatie</text><text x='828' y='22' class='colh'>5 · technologie</text><g class='el edge' tabindex='0' role='button' aria-label='Canvas → BRM (richt)' data-g='e0 bmc brm' data-h='e0' data-tt='Canvas → BRM (richt)' data-tb='De strategie bepaalt welke capabilities belangrijk zijn. | Het canvas maakt de drivers expliciet voordat je gaat scoren.'><path class='hit' d='M172,75 C200,75 200,75 228,75'/><path class='vis' d='M172,75 C200,75 200,75 228,75' stroke='#2c7a52' stroke-width='3.4' marker-end='url(#ah140477431818368)'/><text x='200' y='69' class='elab'>richt</text></g><g class='el edge' tabindex='0' role='button' aria-label='BRM → DRM (gebruikt)' data-g='e1 brm drm' data-h='e1' data-tt='BRM → DRM (gebruikt)' data-tb='Elke capability leest en schrijft informatie-entiteiten. | Zo koppel je &#x27;wat we doen&#x27; aan &#x27;welke data we nodig hebben&#x27;.'><path class='hit' d='M372,75 C400,75 400,75 428,75'/><path class='vis' d='M372,75 C400,75 400,75 428,75' stroke='#8a877c' stroke-width='2.4' stroke-dasharray='7 5' marker-end='url(#ah140477431818368)'/><text x='400' y='69' class='elab'>gebruikt</text></g><g class='el edge' tabindex='0' role='button' aria-label='DRM → ARM (staat in)' data-g='e2 drm arm' data-h='e2' data-tt='DRM → ARM (staat in)' data-tb='Applicaties beheren de entiteiten. | Hier zie je dubbele bronnen en eigenaarschapsvragen.'><path class='hit' d='M572,75 C600,75 600,75 628,75'/><path class='vis' d='M572,75 C600,75 600,75 628,75' stroke='#8a877c' stroke-width='2.4' stroke-dasharray='7 5' marker-end='url(#ah140477431818368)'/><text x='600' y='69' class='elab'>staat in</text></g><g class='el edge' tabindex='0' role='button' aria-label='ARM → TRM (draait op)' data-g='e3 arm trm' data-h='e3' data-tt='ARM → TRM (draait op)' data-tb='Applicatiefuncties steunen op technologiediensten. | Vergelijkbaar met serving-relaties in ArchiMate.'><path class='hit' d='M772,75 C800,75 800,75 828,75'/><path class='vis' d='M772,75 C800,75 800,75 828,75' stroke='#8a877c' stroke-width='2.4' stroke-dasharray='7 5' marker-end='url(#ah140477431818368)'/><text x='800' y='69' class='elab'>draait op</text></g><g class='el node' tabindex='0' role='button' aria-label='Canvas' data-g='bmc e0' data-h='bmc e0' data-tt='Canvas' data-tb='Strategische context: studenten, onderzoeksfinanciers, partners, waardeproposities. | Sinds v2.6 (2021). Gebruikt voor scenarioplanning.'><rect x='28' y='44' width='144' height='62' rx='10' class='nd std'/><text x='40' y='68' class='nt'>Canvas</text><text x='40' y='87' class='nm'><tspan x='40' dy='0'>waarom, voor wie</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='BRM' data-g='brm e0 e1' data-h='brm e0 e1' data-tt='BRM' data-tb='Business Reference Model: het hart: capabilities in Learning &amp; Teaching, Research en Enabling. | Vroeger Business Capability Model. Orde van grootte ~185 capabilities.'><rect x='228' y='44' width='144' height='62' rx='10' class='nd kern'/><text x='240' y='68' class='nt'>BRM</text><text x='240' y='87' class='nm'><tspan x='240' dy='0'>wat we kunnen</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='DRM' data-g='drm e1 e2' data-h='drm e1 e2' data-tt='DRM' data-tb='Data Reference Model: conceptueel datamodel met entiteiten (student, cursus, subsidie…) gegroepeerd in topics. | Voor eigenaarschap, datakwaliteit en opslaglocatie.'><rect x='428' y='44' width='144' height='62' rx='10' class='nd std'/><text x='440' y='68' class='nt'>DRM</text><text x='440' y='87' class='nm'><tspan x='440' dy='0'>welke informatie</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='ARM' data-g='arm e2 e3' data-h='arm e2 e3' data-tt='ARM' data-tb='Application Reference Model: IT-capabilities in dezelfde drie domeinen als het BRM. | Sinds v3.0. Basis voor applicatieportfolio en vendor-vergelijking.'><rect x='628' y='44' width='144' height='62' rx='10' class='nd std'/><text x='640' y='68' class='nt'>ARM</text><text x='640' y='87' class='nm'><tspan x='640' dy='0'>welke IT-functies</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='TRM' data-g='trm e3' data-h='trm e3' data-tt='TRM' data-tb='Technology Reference Model: acht technologiedomeinen, o.a. Digital Identity, Infrastructure, Cybersecurity. | Nieuw in v3.1.0.'><rect x='828' y='44' width='144' height='62' rx='10' class='nd std'/><text x='840' y='68' class='nt'>TRM</text><text x='840' y='87' class='nm'><tspan x='840' dy='0'>welke techniek</tspan></text></g></svg></div><div class='leesvb'><h4>Zo lees je dit diagram</h4><ul><li><span class='bdg-i' style='background:#2c7a52'>1</span>De strategie (canvas) bepaalt welke capabilities ertoe doen.</li><li><span class='bdg-i' style='background:#8a877c'>2</span>Elke capability gebruikt data, die in applicaties staat, die op technologie draaien.</li></ul></div><details class="sub"><summary><span class="nr">1.1</span> <h3 class="sk">Waarom <span class="term" tabindex="0" data-term="capability" data-context="Gekozen als ankerpunt omdat ze stabieler zijn dan processen en organigrammen.">capabilities</span> en niet processen of afdelingen?</h3></summary><div class="body"><p>Een <span class="term" tabindex="0" data-term="capability" data-context="Uitgelegd als stabiel &#x27;wat&#x27; los van proces en organisatie.">capability</span> beschrijft <strong>wat</strong> de instelling kan, niet <strong>hoe</strong> of <strong>door wie</strong>. Afdelingen reorganiseren en processen veranderen, maar 'studenten toelaten' blijft. Dat maakt de capabilitykaart een stabiel anker voor strategie, investeringen en applicatiekeuzes.</p><details class="sub"><summary><span class="nr">1.1.1</span> <h3 class="sk">Wat er in één <span class="term" tabindex="0" data-term="capability" data-context="Opengebroken in zijn vier ingrediënten.">capability</span> zit</h3></summary><div class="body"><p><span class="term" tabindex="0" data-term="ucisa" data-context="Bron van de gehanteerde definitie van een capability.">UCISA</span> definieert een <span class="term" tabindex="0" data-term="capability" data-context="Opgesplitst in vier ingrediënten om te laten zien waar een probleem kan zitten.">capability</span> als een combinatie van mensen, proces, informatie en technologie die samen een specifiek resultaat oplevert. Een slechte score kan dus aan elk van die vier liggen, niet alleen aan IT.</p></div></details></div></details><details class="sub"><summary><span class="nr">1.2</span> <h3 class="sk">Wat <span class="term" tabindex="0" data-term="herm" data-context="Afgebakend tegen wat mensen er vaak in zien.">HERM</span> nadrukkelijk níet is</h3></summary><div class="body"><ul><li>Geen procesmodel: het zegt niet in welke stappen je iets doet.</li><li>Geen organogram: één <span class="term" tabindex="0" data-term="capability" data-context="Losgekoppeld van de organisatiestructuur.">capability</span> kan bij meerdere afdelingen liggen.</li><li>Geen applicatielijst of pakketadvies: het beschrijft functies, geen producten.</li><li>Geen norm: het is bedoeld om aan te passen aan je eigen instelling.</li></ul></div></details></div></details><details class="sec" id="s-2"><summary><h2>Zie <span class="term" tabindex="0" data-term="herm" data-context="Vergeleken met wat Alex al kent uit de mbo-sector.">HERM</span> als de internationale <span class="term" tabindex="0" data-term="mora" data-context="Het bekende Nederlandse equivalent voor het mbo.">MORA</span> voor het hoger onderwijs, ingedeeld langs de <span class="term" tabindex="0" data-term="archimate" data-context="Levert de lagenindeling waarlangs de HERM-modellen liggen.">ArchiMate</span>-lagen</h2><span class="pill neutral">anker: MORA</span></summary><div class="body"><p>Je kent <span class="term" tabindex="0" data-term="mora" data-context="Anker voor de rol &#x27;sectorbrede referentie die instellingen hergebruiken&#x27;.">MORA</span> als gedeelde referentie voor mbo-instellingen. <span class="term" tabindex="0" data-term="herm" data-context="Gepositioneerd als internationale tegenhanger.">HERM</span> speelt dezelfde rol voor universiteiten en hogescholen wereldwijd. De indeling volgt de lagen die je uit <span class="term" tabindex="0" data-term="archimate" data-context="De lagen business, data/applicatie en technologie als ordening.">ArchiMate</span> kent.</p><p class='small'>Beweeg over de blokken en lijnen voor uitleg; klik om de uitleg vast te zetten.</p><svg class='dg-leg' viewBox='0 0 640 60' role='img' aria-label='Legenda'><path d='M10,16 L60,16' stroke='#2c7a52' stroke-width='2.6' fill='none'/><text x='72' y='20' class='nm'>komt overeen met</text><path d='M10,42 L60,42' stroke='#b23b3b' stroke-width='2.6' fill='none'/><text x='72' y='46' class='nm'>waar de vergelijking mankeert</text></svg><div class='dgwrap'><svg class='dg' viewBox='0 0 1000 428' role='group' aria-label='Anker-mapping: MORA/ArchiMate naar HERM'><defs><marker id='ah140477431822208' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' markerUnits='userSpaceOnUse' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#73716a'/></marker></defs><text x='135' y='22' class='colh'>1 · wat je kent</text><text x='635' y='22' class='colh'>2 · HERM</text><g class='el edge' tabindex='0' role='button' aria-label='MORA bedrijfsfuncties → Business Reference Model (komt overeen met)' data-g='e0 m1 h1' data-h='e0' data-tt='MORA bedrijfsfuncties → Business Reference Model (komt overeen met)' data-tb='Beide beschrijven het &#x27;wat&#x27; van de instelling. | Verschil: capabilities zijn uitkomstgericht en sterker geschikt voor heatmaps.'><path class='hit' d='M365,75 C500,75 500,75 635,75'/><path class='vis' d='M365,75 C500,75 500,75 635,75' stroke='#2c7a52' stroke-width='2.4' marker-end='url(#ah140477431822208)'/><text x='500' y='69' class='elab'>komt overeen met</text></g><g class='el edge' tabindex='0' role='button' aria-label='MORA informatieobjecten → Data Reference Model (komt overeen met)' data-g='e1 m2 h2' data-h='e1' data-tt='MORA informatieobjecten → Data Reference Model (komt overeen met)' data-tb='Beide leggen de kernbegrippen en informatie vast. | Het DRM is meer een conceptueel datamodel, minder een begrippenkader.'><path class='hit' d='M365,171 C500,171 500,171 635,171'/><path class='vis' d='M365,171 C500,171 500,171 635,171' stroke='#2c7a52' stroke-width='2.4' marker-end='url(#ah140477431822208)'/><text x='500' y='165' class='elab'>komt overeen met</text></g><g class='el edge' tabindex='0' role='button' aria-label='ArchiMate-lagen → ARM + TRM (komt overeen met)' data-g='e2 m3 h3' data-h='e2' data-tt='ArchiMate-lagen → ARM + TRM (komt overeen met)' data-tb='Zelfde idee als de onderste ArchiMate-lagen, nu als referentie-catalogus.'><path class='hit' d='M365,267 C500,267 500,267 635,267'/><path class='vis' d='M365,267 C500,267 500,267 635,267' stroke='#2c7a52' stroke-width='2.4' marker-end='url(#ah140477431822208)'/><text x='500' y='261' class='elab'>komt overeen met</text></g><g class='el edge' tabindex='0' role='button' aria-label='Nederlandse afspraken → Generiek, Engelstalig (ontbreekt)' data-g='e3 m4 h4' data-h='e3' data-tt='Nederlandse afspraken → Generiek, Engelstalig (ontbreekt)' data-tb='Hier mankeert de vergelijking: HERM heeft geen Nederlandse ketenlaag. | Voor NL-instellingen blijft HORA of eigen aanvulling nodig.'><path class='hit' d='M365,363 C500,363 500,363 635,363'/><path class='vis' d='M365,363 C500,363 500,363 635,363' stroke='#b23b3b' stroke-width='3.4' marker-end='url(#ah140477431822208)'/><text x='500' y='357' class='elab'>ontbreekt</text></g><g class='el node' tabindex='0' role='button' aria-label='MORA bedrijfsfuncties' data-g='m1 e0' data-h='m1 e0' data-tt='MORA bedrijfsfuncties' data-tb='Sectorbrede indeling van wat een mbo-school doet. | Functioneel, los van organisatie.'><rect x='135' y='44' width='230' height='62' rx='10' class='nd anker'/><text x='147' y='68' class='nt'>MORA bedrijfsfuncties</text><text x='147' y='87' class='nm'><tspan x='147' dy='0'>mbo, NL</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='MORA informatieobjecten' data-g='m2 e1' data-h='m2 e1' data-tt='MORA informatieobjecten' data-tb='De informatie die in de sector rondgaat, met definities.'><rect x='135' y='140' width='230' height='62' rx='10' class='nd anker'/><text x='147' y='164' class='nt'>MORA informatieobjecten</text><text x='147' y='183' class='nm'><tspan x='147' dy='0'>begrippen + gegevens</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='ArchiMate-lagen' data-g='m3 e2' data-h='m3 e2' data-tt='ArchiMate-lagen' data-tb='De lagen waarin je applicatiecomponenten en technologiediensten modelleert.'><rect x='135' y='236' width='230' height='62' rx='10' class='nd anker'/><text x='147' y='260' class='nt'>ArchiMate-lagen</text><text x='147' y='279' class='nm'><tspan x='147' dy='0'>applicatie + technologie</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Nederlandse afspraken' data-g='m4 e3' data-h='m4 e3' data-tt='Nederlandse afspraken' data-tb='MORA is ingebed in de Nederlandse onderwijsketen: DUO, BRON, wettelijke rapportages.'><rect x='135' y='332' width='230' height='62' rx='10' class='nd anker'/><text x='147' y='356' class='nt'>Nederlandse afspraken</text><text x='147' y='375' class='nm'><tspan x='147' dy='0'>DUO, ketens, wetgeving</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Business Reference Model' data-g='h1 e0' data-h='h1 e0' data-tt='Business Reference Model' data-tb='Vergelijkbaar met bedrijfsfuncties, maar als capabilities: wat de instelling kan.'><rect x='635' y='44' width='230' height='62' rx='10' class='nd kern'/><text x='647' y='68' class='nt'>Business Reference Model</text><text x='647' y='87' class='nm'><tspan x='647' dy='0'>capabilities</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Data Reference Model' data-g='h2 e1' data-h='h2 e1' data-tt='Data Reference Model' data-tb='Conceptueel datamodel met de &#x27;business nouns&#x27; van het hoger onderwijs.'><rect x='635' y='140' width='230' height='62' rx='10' class='nd std'/><text x='647' y='164' class='nt'>Data Reference Model</text><text x='647' y='183' class='nm'><tspan x='647' dy='0'>entiteiten in topics</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='ARM + TRM' data-g='h3 e2' data-h='h3 e2' data-tt='ARM + TRM' data-tb='Applicatie- en technologiecapabilities: welke functies IT moet leveren, niet welk pakket.'><rect x='635' y='236' width='230' height='62' rx='10' class='nd std'/><text x='647' y='260' class='nt'>ARM + TRM</text><text x='647' y='279' class='nm'><tspan x='647' dy='0'>IT-capabilities</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Generiek, Engelstalig' data-g='h4 e3' data-h='h4 e3' data-tt='Generiek, Engelstalig' data-tb='HERM kent geen DUO, Studielink of Nederlandse wetgeving. | Die laag moet je zelf toevoegen, of uit HORA halen.'><rect x='635' y='332' width='230' height='62' rx='10' class='nd std'/><text x='647' y='356' class='nt'>Generiek, Engelstalig</text><text x='647' y='375' class='nm'><tspan x='647' dy='0'>geen NL-keten</tspan></text></g></svg></div><div class='leesvb'><h4>Zo lees je dit diagram</h4><ul><li><span class='bdg-i' style='background:#2c7a52'>+</span>Wat jij bij MORA &#x27;bedrijfsfuncties&#x27; noemt, heet in HERM het Business Reference Model.</li><li><span class='bdg-i' style='background:#b23b3b'>−</span>De Nederlandse ketenafspraken die MORA wél heeft, vind je in HERM niet terug.</li></ul></div><div class="callout warn"><span class="tag">Waar de vergelijking mankeert</span><ul><li><span class="term" tabindex="0" data-term="herm" data-context="Gekenmerkt door de capability-insteek.">HERM</span> is <strong><span class="term" tabindex="0" data-term="capability" data-context="Het verschil in organiserend principe.">capability</span>-gedreven</strong>, <span class="term" tabindex="0" data-term="mora" data-context="Contrast: meer functie- en informatiegericht.">MORA</span> vooral functie- en informatiegedreven. <span class="term" tabindex="0" data-term="capability" data-context="Het verschil in organiserend principe.">Capabilities</span> zijn uitkomstgericht en bedoeld om te scoren.</li><li><span class="term" tabindex="0" data-term="herm" data-context="Benoemd als generiek model zonder landspecifieke inbedding.">HERM</span> is generiek en Engelstalig: Nederlandse wetgeving, DUO-ketens en sectorstandaarden zitten er niet in.</li><li><span class="term" tabindex="0" data-term="herm" data-context="Contrast in beheer.">HERM</span> heeft geen Nederlandse governance: <span class="term" tabindex="0" data-term="caudit" data-context="Formele beheerder van het model.">CAUDIT</span> beheert het, niet <span class="term" tabindex="0" data-term="surf" data-context="Beheerder van de Nederlandse tegenhanger HORA.">SURF</span> of een sectorraad.</li></ul></div><details class="sub"><summary><span class="nr">2.1</span> <h3 class="sk">Tweede anker: <span class="term" tabindex="0" data-term="togaf" data-context="Framework waarbinnen HERM als inhoud wordt gebruikt.">TOGAF</span> <span class="term" tabindex="0" data-term="adm" data-context="De fasen waarin HERM als input dient.">ADM</span></h3></summary><div class="body"><p><span class="term" tabindex="0" data-term="togaf" data-context="Levert de methode waarbinnen HERM inhoud aanlevert.">TOGAF</span> geeft je de methode, <span class="term" tabindex="0" data-term="herm" data-context="Geplaatst als sectorspecifieke inhoud in TOGAF-termen.">HERM</span> de sectorinhoud. In fase B (business) gebruik je het <span class="term" tabindex="0" data-term="brm" data-context="Input voor de business-architectuurfase.">BRM</span>, in fase C het <span class="term" tabindex="0" data-term="drm" data-context="Input voor de data-architectuur in fase C.">DRM</span> en <span class="term" tabindex="0" data-term="arm" data-context="Input voor de applicatie-architectuur in fase C.">ARM</span>, in fase D het <span class="term" tabindex="0" data-term="trm" data-context="Input voor de technologie-architectuurfase.">TRM</span>. In <span class="term" tabindex="0" data-term="togaf" data-context="Levert de methode waarbinnen HERM inhoud aanlevert.">TOGAF</span>-termen is <span class="term" tabindex="0" data-term="herm" data-context="Geplaatst als sectorspecifieke inhoud in TOGAF-termen.">HERM</span> een 'industry architecture' in het Enterprise Continuum.</p></div></details></div></details><details class="sec" id="s-3"><summary><h2><span class="term" tabindex="0" data-term="herm" data-context="De historie van het model in één zin.">HERM</span> ontstond in Australië en werd in 2021 een mondiale standaard, gedragen door vier sectorverenigingen</h2></summary><div class="body"><p>Het begon met een architectuurproject aan Charles Sturt University. Adviesbureau <span class="term" tabindex="0" data-term="fromhereon" data-context="Leverancier van de oorspronkelijke modellen.">FromHereOn</span> leverde de basismodellen, die in 2016 aan <span class="term" tabindex="0" data-term="caudit" data-context="Ontvanger en sindsdien curator van de modellen.">CAUDIT</span> zijn overgedragen als versie 1.</p><div class="tablewrap"><table><thead><tr><th>Jaar</th><th>Mijlpaal</th></tr></thead><tbody><tr><td>2016</td><td>v1: <span class="term" tabindex="0" data-term="bcm" data-context="Eén van de twee oorspronkelijke modellen.">Business Capability Model</span> en <span class="term" tabindex="0" data-term="drm" data-context="Het tweede oorspronkelijke model.">Data Reference Model</span> als posters met beknopte catalogi</td></tr><tr><td>2018</td><td><span class="term" tabindex="0" data-term="ucisa" data-context="Maakt een eigen Britse afgeleide.">UCISA</span> publiceert een UK-capabilitymodel op basis van v1</td></tr><tr><td>2019</td><td>v2 van het capabilitymodel</td></tr><tr><td>2021</td><td>v2.6: <span class="term" tabindex="0" data-term="bmc" data-context="Nieuw onderdeel in deze versie.">Business Model Canvas</span> toegevoegd, mondiale lancering met <span class="term" tabindex="0" data-term="ucisa" data-context="Mede-lanceerder.">UCISA</span>, <span class="term" tabindex="0" data-term="educause" data-context="Mede-lanceerder en distributeur.">EDUCAUSE</span> en <span class="term" tabindex="0" data-term="eunis" data-context="Europese partner sinds de mondiale lancering.">EUNIS</span></td></tr><tr><td>feb 2024</td><td>v3.0: <span class="term" tabindex="0" data-term="recipe" data-context="Nieuw in v3.0 als uitleg per capability.">Recipe Cards</span> en <span class="term" tabindex="0" data-term="arm" data-context="Toegevoegd aan de distributie.">Application Reference Model</span></td></tr><tr><td>2024–2025</td><td>v3.1.0: <span class="term" tabindex="0" data-term="trm" data-context="Nieuw in deze versie.">Technology Reference Model</span> (eerst voor <span class="term" tabindex="0" data-term="caudit" data-context="Leden krijgen als eerste toegang.">CAUDIT</span>-leden)</td></tr><tr><td>aangekondigd</td><td>v4.0.0: overstap naar een open-access platform</td></tr></tbody></table></div><div class="callout note"><span class="tag">Werkwijze van de beheerders</span><p>De <span class="term" tabindex="0" data-term="herm" data-context="Het model dat de werkgroep onderhoudt.">HERM</span> Working Group binnen <span class="term" tabindex="0" data-term="caudit" data-context="Huisvest de werkgroep die het model onderhoudt.">CAUDIT</span> komt wekelijks bijeen. Europese inbreng loopt via de <span class="term" tabindex="0" data-term="eunis" data-context="Kanaal voor Europese inbreng en vertalingen.">EUNIS</span> Enterprise Architecture SIG, die ook vertalingen van het <span class="term" tabindex="0" data-term="brm" data-context="Het model dat als eerste vertaald wordt.">Business Reference Model</span> publiceert.</p></div></div></details><details class="sec" id="s-4"><summary><h2>Het <span class="term" tabindex="0" data-term="brm" data-context="Het centrale HERM-model, hier in zijn hoofdindeling.">Business Reference Model</span> deelt de instelling op in <span class="term" tabindex="0" data-term="core" data-context="De capabilities van het primaire proces.">core capabilities</span> voor onderwijs en onderzoek en <span class="term" tabindex="0" data-term="enabling" data-context="De ondersteunende capabilities.">enabling capabilities</span> voor de bedrijfsvoering</h2></summary><div class="body"><p>Bovenaan staan drie groepen: Learning &amp; Teaching en Research (samen de <span class="term" tabindex="0" data-term="core" data-context="Omvat de groepen onderwijs en onderzoek.">core capabilities</span>) en Enabling (de <span class="term" tabindex="0" data-term="enabling" data-context="De derde hoofdgroep voor bedrijfsvoering.">enabling capabilities</span>). Daaronder hangen per groep <span class="term" tabindex="0" data-term="capability" data-context="Uitgesplitst in niveaus binnen elke groep.">capability</span>-niveaus tot een fijnmazig niveau. Een <span class="term" tabindex="0" data-term="eunis" data-context="Bron van de telling.">EUNIS</span>-paper telt circa 185 <span class="term" tabindex="0" data-term="capability" data-context="Uitgesplitst in niveaus binnen elke groep.">capabilities</span>.</p><div class="tablewrap"><table><thead><tr><th>Groep</th><th>Voorbeelden uit publieke bronnen</th></tr></thead><tbody><tr><td>Learning &amp; Teaching</td><td>Curriculum Management, Student Admission, cursussen geven, beoordelen, graden toekennen, studentwelzijn</td></tr><tr><td>Research</td><td>Research Opportunities &amp; Planning</td></tr><tr><td>Enabling</td><td>Library Administration, Human Resource Management, Governance Risk &amp; Compliance, Legal Services, Financial Management</td></tr></tbody></table></div><details class="sub"><summary><span class="nr">4.1</span> <h3 class="sk">Hoe dan: van groep naar fijnmazige <span class="term" tabindex="0" data-term="capability" data-context="Het niveau waarop je uiteindelijk analyseert.">capability</span></h3></summary><div class="body"><p>Het model is hiërarchisch. Je praat met het bestuur op het bovenste niveau en zakt af naar fijnere <span class="term" tabindex="0" data-term="capability" data-context="Gebruikt op verschillende niveaus afhankelijk van het gesprek.">capabilities</span> als je met een domeinteam over applicaties of pijnpunten praat. De <span class="term" tabindex="0" data-term="recipe" data-context="Uitleg per capability, handig bij het afzakken naar detail.">Recipe Cards</span> in v3 leggen per <span class="term" tabindex="0" data-term="capability" data-context="Gebruikt op verschillende niveaus afhankelijk van het gesprek.">capability</span> uit wat hij omvat.</p><details class="sub"><summary><span class="nr">4.1.1</span> <h3 class="sk">Analogie: <span class="term" tabindex="0" data-term="header" data-context="Het anker voor de scheiding tussen wat en hoe.">header-bestand</span> in C</h3></summary><div class="body"><p>Een <span class="term" tabindex="0" data-term="capability" data-context="Vergeleken met een declaratie zonder implementatie.">capability</span> is als een declaratie in een <span class="term" tabindex="0" data-term="header" data-context="Anker uit Alex&#x27; C-ervaring: interface los van implementatie.">header-bestand</span>: hij zegt dat de functie bestaat en wat hij oplevert, niet hoe hij werkt. Processen, afdelingen en applicaties zijn de implementatie, en die kun je vervangen zonder de declaratie te wijzigen.</p><div class="callout warn"><span class="tag">Waar de vergelijking mankeert</span><p>Een <span class="term" tabindex="0" data-term="header" data-context="Het precieze anker, tegenover de vagere capabilitygrenzen.">header-bestand</span> is exact en compileert of niet. <span class="term" tabindex="0" data-term="capability" data-context="Begrip met vagere grenzen dan een declaratie.">Capabilities</span> hebben vage randen: twee architecten knippen dezelfde <span class="term" tabindex="0" data-term="capability" data-context="Begrip met vagere grenzen dan een declaratie.">capability</span> soms verschillend op.</p></div></div></details></div></details><details class="sub"><summary><span class="nr">4.2</span> <h3 class="sk">Waarom de splitsing core / enabling ertoe doet</h3></summary><div class="body"><p>Investeringen in <span class="term" tabindex="0" data-term="core" data-context="Gebied waar onderscheidend vermogen zit.">core capabilities</span> onderscheiden de instelling. Bij <span class="term" tabindex="0" data-term="enabling" data-context="Gebied waar standaardisatie vaak volstaat.">enabling capabilities</span> is standaardiseren en inkopen vaak verstandiger. Die splitsing stuurt dus de 'make or buy'-discussie.</p></div></details></div></details><details class="sec" id="s-5"><summary><h2>Het <span class="term" tabindex="0" data-term="drm" data-context="Het datamodel van HERM, hier in zijn opzet.">Data Reference Model</span> legt de kernentiteiten van het hoger onderwijs vast als conceptueel datamodel, gegroepeerd in topics</h2></summary><div class="body"><p>Het <span class="term" tabindex="0" data-term="drm" data-context="Uitgelegd aan de hand van de entiteiten die het bevat.">Data Reference Model</span> verzamelt de 'zelfstandige naamwoorden' van de sector, zoals student, cursus of onderzoekssubsidie, als high-level entiteiten. <span class="term" tabindex="0" data-term="ucisa" data-context="Bron voor het onderscheid in drie niveaus.">UCISA</span> onderscheidt daarbij een conceptueel, logisch en fysiek niveau; <span class="term" tabindex="0" data-term="herm" data-context="Levert alleen het bovenste, conceptuele niveau.">HERM</span> levert het conceptuele.</p><details class="sub"><summary><span class="nr">5.1</span> <h3 class="sk">Waarvoor gebruik je het?</h3></summary><div class="body"><ul><li>Herkennen welke entiteiten in welke informatiebronnen en rapporten zitten.</li><li>Bepalen wie eigenaar is van welke gegevens.</li><li>Datakwaliteitsrisico's zichtbaar maken.</li><li>In kaart brengen waar data feitelijk is opgeslagen.</li></ul></div></details><details class="sub"><summary><span class="nr">5.2</span> <h3 class="sk">Anker: <span class="term" tabindex="0" data-term="lexicon" data-context="Het bekende anker voor dit model.">begrippenkader</span> en masterdata</h3></summary><div class="body"><p>Het <span class="term" tabindex="0" data-term="drm" data-context="Vergeleken met een begrippenkader.">DRM</span> lijkt op een <span class="term" tabindex="0" data-term="lexicon" data-context="Anker uit Alex&#x27; eigen werk met lexicon en metamodel.">begrippenkader</span> met metamodel: gedeelde termen als basis voor uitwisseling en eigenaarschap. Het verschil is dat het <span class="term" tabindex="0" data-term="drm" data-context="Vergeleken met een begrippenkader.">DRM</span> als datamodel is getekend, met entiteiten en relaties, en minder als lexicon met definities en perspectieven.</p><div class="callout warn"><span class="tag">Waar de vergelijking mankeert</span><p>Een <span class="term" tabindex="0" data-term="lexicon" data-context="Sterker in het vastleggen van betekenisverschillen.">begrippenkader</span> legt verschillen in betekenis tussen partijen vast. Het <span class="term" tabindex="0" data-term="drm" data-context="Gaat uit van één generieke betekenis.">DRM</span> gaat uit van één generieke betekenis en zegt niets over lokale varianten.</p></div></div></details></div></details><details class="sec" id="s-6"><summary><h2>Het <span class="term" tabindex="0" data-term="arm" data-context="Het applicatiemodel van HERM.">Application Reference Model</span> en het <span class="term" tabindex="0" data-term="trm" data-context="Het technologiemodel van HERM.">Technology Reference Model</span> beschrijven welke IT-functies en technologiedomeinen de <span class="term" tabindex="0" data-term="capability" data-context="De business-kant die de IT moet ondersteunen.">capabilities</span> nodig hebben</h2></summary><div class="body"><p>Het <span class="term" tabindex="0" data-term="arm" data-context="Gespiegeld aan de indeling van het businessmodel.">Application Reference Model</span> volgt dezelfde drie domeinen als het businessmodel: Learning &amp; Teaching, Research en Enabling. Het <span class="term" tabindex="0" data-term="trm" data-context="Ingedeeld in eigen technologiedomeinen.">Technology Reference Model</span> kent acht domeinen.</p><ul><li>End-User Computing</li><li>Communication and Collaboration</li><li>Digital Identity</li><li>Data and Information</li><li>Software Delivery and Execution</li><li>Infrastructure</li><li>Cybersecurity</li><li>Technology Operation</li></ul><details class="sub"><summary><span class="nr">6.1</span> <h3 class="sk">Hoe UCD dit gebruikt</h3></summary><div class="body"><p>University College Dublin gebruikt <span class="term" tabindex="0" data-term="arm" data-context="Ingezet als IT Capability Model.">ARM</span> en <span class="term" tabindex="0" data-term="trm" data-context="Samen met het ARM gebruikt voor de IT-strategie.">TRM</span> als IT <span class="term" tabindex="0" data-term="capability" data-context="Vorm waarin het IT-landschap wordt bekeken.">Capability</span> Model. Met het digitale landschap als set IT-capabilities stellen ze hun IT-strategie en digitale roadmap op.</p></div></details></div></details><details class="sec" id="s-7"><summary><h2>In de praktijk leg je scores over de <span class="term" tabindex="0" data-term="capability" data-context="Het object waarop je scoort.">capability</span>-kaart en lees je af waar je moet investeren</h2></summary><div class="body"><p>Neem een hogeschool die een nieuw studentinformatiesysteem overweegt. Je pakt de <span class="term" tabindex="0" data-term="core" data-context="De subset die voor deze vraag relevant is.">core capabilities</span> van Learning &amp; Teaching en geeft ze twee scores: strategisch belang en huidige volwassenheid. De <span class="term" tabindex="0" data-term="heatmap" data-context="De visualisatie die het gesprek mogelijk maakt.">heatmap</span> laat in één oogopslag zien waar de pijn zit.</p><p class='small'>Beweeg over de blokken en lijnen voor uitleg; klik om de uitleg vast te zetten.</p><svg class='dg-leg' viewBox='0 0 640 60' role='img' aria-label='Legenda'><path d='M10,16 L60,16' stroke='#2c7a52' stroke-width='2.6' fill='none'/><text x='72' y='20' class='nm'>versterkt / leidt tot</text><path d='M10,42 L60,42' stroke='#73716a' stroke-width='2.6' fill='none'/><text x='72' y='46' class='nm'>analysestap</text></svg><div class='dgwrap'><svg class='dg' viewBox='0 0 1000 236' role='group' aria-label='Van strategie naar investering via capabilities'><defs><marker id='ah140477431551552' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' markerUnits='userSpaceOnUse' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#73716a'/></marker></defs><text x='28' y='22' class='colh'>1 · doel</text><text x='228' y='22' class='colh'>2 · capability</text><text x='428' y='22' class='colh'>3 · score</text><text x='628' y='22' class='colh'>4 · IT</text><text x='828' y='22' class='colh'>5 · besluit</text><g class='el edge' tabindex='0' role='button' aria-label='Flexibel onderwijs → Curriculum Mgmt (vraagt om)' data-g='e0 d c1' data-h='e0' data-tt='Flexibel onderwijs → Curriculum Mgmt (vraagt om)' data-tb='Het doel maakt deze capability strategisch belangrijk.'><path class='hit' d='M172,75 C200,75 200,75 228,75'/><path class='vis' d='M172,75 C200,75 200,75 228,75' stroke='#2c7a52' stroke-width='3.4' marker-end='url(#ah140477431551552)'/><text x='200' y='69' class='elab'>vraagt om</text></g><g class='el edge' tabindex='0' role='button' aria-label='Flexibel onderwijs → Admission (raakt)' data-g='e1 d c2' data-h='e1' data-tt='Flexibel onderwijs → Admission (raakt)' data-tb='Flexibel onderwijs vraagt ook om andere toelatingsroutes.'><path class='hit' d='M172,75 C200,75 200,171 228,171'/><path class='vis' d='M172,75 C200,75 200,171 228,171' stroke='#2c7a52' stroke-width='2.4' marker-end='url(#ah140477431551552)'/><text x='200' y='117' class='elab'>raakt</text></g><g class='el edge' tabindex='0' role='button' aria-label='Curriculum Mgmt → Rood (gescoord)' data-g='e2 c1 s' data-h='e2' data-tt='Curriculum Mgmt → Rood (gescoord)' data-tb='Belang en volwassenheid apart scoren, niet middelen.'><path class='hit' d='M372,75 C400,75 400,75 428,75'/><path class='vis' d='M372,75 C400,75 400,75 428,75' stroke='#73716a' stroke-width='2.4' marker-end='url(#ah140477431551552)'/><text x='400' y='69' class='elab'>gescoord</text></g><g class='el edge' tabindex='0' role='button' aria-label='Rood → Applicaties (oorzaak)' data-g='e3 s a' data-h='e3' data-tt='Rood → Applicaties (oorzaak)' data-tb='Kijk welke applicaties (en mensen, processen, data) de lage score veroorzaken.'><path class='hit' d='M572,75 C600,75 600,75 628,75'/><path class='vis' d='M572,75 C600,75 600,75 628,75' stroke='#73716a' stroke-width='2.4' marker-end='url(#ah140477431551552)'/><text x='600' y='69' class='elab'>oorzaak</text></g><g class='el edge' tabindex='0' role='button' aria-label='Applicaties → Besluit (leidt tot)' data-g='e4 a b' data-h='e4' data-tt='Applicaties → Besluit (leidt tot)' data-tb='Onderbouwde keuze in het portfolio, traceerbaar tot het doel.'><path class='hit' d='M772,75 C800,75 800,75 828,75'/><path class='vis' d='M772,75 C800,75 800,75 828,75' stroke='#2c7a52' stroke-width='3.4' marker-end='url(#ah140477431551552)'/><text x='800' y='69' class='elab'>leidt tot</text></g><g class='el node' tabindex='0' role='button' aria-label='Flexibel onderwijs' data-g='d e0 e1' data-h='d e0 e1' data-tt='Flexibel onderwijs' data-tb='Uit het canvas of instellingsplan. | Bijvoorbeeld: studenten stellen zelf hun programma samen.'><rect x='28' y='44' width='144' height='62' rx='10' class='nd accent'/><text x='40' y='68' class='nt'>Flexibel onderwijs</text><text x='40' y='87' class='nm'><tspan x='40' dy='0'>doel</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Curriculum Mgmt' data-g='c1 e0 e2' data-h='c1 e0 e2' data-tt='Curriculum Mgmt' data-tb='Ontwerpen en beheren van opleidingen en keuzeruimte.'><rect x='228' y='44' width='144' height='62' rx='10' class='nd kern'/><text x='240' y='68' class='nt'>Curriculum Mgmt</text><text x='240' y='87' class='nm'><tspan x='240' dy='0'>core capability</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Admission' data-g='c2 e1' data-h='c2 e1' data-tt='Admission' data-tb='Werving, aanmelding en toelating.'><rect x='228' y='140' width='144' height='62' rx='10' class='nd kern'/><text x='240' y='164' class='nt'>Admission</text><text x='240' y='183' class='nm'><tspan x='240' dy='0'>core capability</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Rood' data-g='s e2 e3' data-h='s e2 e3' data-tt='Rood' data-tb='Combinatie die om actie vraagt. | Scores komen uit workshops met domeineigenaren.'><rect x='428' y='44' width='144' height='62' rx='10' class='nd std'/><text x='440' y='68' class='nt'>Rood</text><text x='440' y='87' class='nm'><tspan x='440' dy='0'>hoog belang,</tspan><tspan x='440' dy='13'>onvolwassen</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Applicaties' data-g='a e3 e4' data-h='a e3 e4' data-tt='Applicaties' data-tb='Welke systemen ondersteunen deze capability nu? | Dubbelingen en gaten worden zichtbaar.'><rect x='628' y='44' width='144' height='62' rx='10' class='nd std'/><text x='640' y='68' class='nt'>Applicaties</text><text x='640' y='87' class='nm'><tspan x='640' dy='0'>per capability</tspan></text></g><g class='el node' tabindex='0' role='button' aria-label='Besluit' data-g='b e4' data-h='b e4' data-tt='Besluit' data-tb='Gericht investeren in rode, belangrijke capabilities. | De capabilities vormen ook de structuur van de eisen bij een aanbesteding.'><rect x='828' y='44' width='144' height='62' rx='10' class='nd std'/><text x='840' y='68' class='nt'>Besluit</text><text x='840' y='87' class='nm'><tspan x='840' dy='0'>investeren /</tspan><tspan x='840' dy='13'>aanbesteden</tspan></text></g></svg></div><div class='leesvb'><h4>Zo lees je dit diagram</h4><ul><li><span class='bdg-i' style='background:#2c7a52'>1</span>Een strategisch doel maakt bepaalde capabilities belangrijk.</li><li><span class='bdg-i' style='background:#73716a'>2</span>Je scoort die capabilities en zoekt de oorzaak van lage scores in de IT en organisatie.</li><li><span class='bdg-i' style='background:#2c7a52'>3</span>De uitkomst is een investeringsbesluit dat je kunt herleiden tot het doel.</li></ul></div><details class="sub"><summary><span class="nr">7.1</span> <h3 class="sk">Andere toepassingen uit de praktijk</h3></summary><div class="body"><ul><li>Edinburgh: nagaan welke afdelingen elke <span class="term" tabindex="0" data-term="capability" data-context="Gebruikt om eigenaarschap per onderdeel zichtbaar te maken.">capability</span> leveren en waar verantwoordelijkheid onduidelijk is.</li><li>Edinburgh: leveranciers van studentwervingssystemen vergelijken per <span class="term" tabindex="0" data-term="capability" data-context="Dient als neutrale meetlat voor leveranciers.">capability</span>.</li><li>Edinburgh: een IT-servicecatalogus structureren langs <span class="term" tabindex="0" data-term="capability" data-context="Dient als indeling voor IT-diensten.">capabilities</span>.</li><li><span class="term" tabindex="0" data-term="ucisa" data-context="Bron van deze lijst gebruiksperspectieven.">UCISA</span>: scores voor strategisch belang, volwassenheid, pijnpunten, investeringen en organisatiestructuur over het <span class="term" tabindex="0" data-term="bcm" data-context="Het model waarop alle perspectieven worden gelegd.">Business Capability Model</span> leggen.</li></ul></div></details></div></details><details class="sec" id="s-8"><summary><h2><span class="term" tabindex="0" data-term="herm" data-context="Het materiaal waar de licentie en toegang over gaan.">HERM</span> valt onder <span class="term" tabindex="0" data-term="ccbyncsa" data-context="De licentie die het gebruik regelt.">CC BY-NC-SA</span>, maar de actuele bestanden zijn alleen voor leden van de partnerverenigingen beschikbaar</h2><span class="pill warn">CC BY-NC-SA</span></summary><div class="body"><p>De licentie staat niet-commercieel gebruik met bronvermelding toe. De downloads zitten echter achter een ledenmuur: v3.0 bij <span class="term" tabindex="0" data-term="educause" data-context="Distribueert v3.0 als ZIP voor leden.">EDUCAUSE</span>, v3.1 bij <span class="term" tabindex="0" data-term="caudit" data-context="Geeft leden toegang tot v3.1.">CAUDIT</span>, en via <span class="term" tabindex="0" data-term="ucisa" data-context="Verstrekt het model aan leden op aanvraag.">UCISA</span> op aanvraag.</p><div class="tablewrap"><table><thead><tr><th>Bron</th><th>Wat</th><th>Toegang</th></tr></thead><tbody><tr><td><span class="term" tabindex="0" data-term="educause" data-context="Distributiekanaal.">EDUCAUSE</span> Library</td><td>ZIP v3.0 met capabilitymodel, <span class="term" tabindex="0" data-term="recipe" data-context="Onderdeel van de ZIP.">Recipe Cards</span>, canvas, <span class="term" tabindex="0" data-term="drm" data-context="Onderdeel van de ZIP.">DRM</span>, <span class="term" tabindex="0" data-term="arm" data-context="Onderdeel van de ZIP.">ARM</span>, plus <span class="term" tabindex="0" data-term="archimate" data-context="Formaat waarin de modellen ook geleverd worden.">ArchiMate</span>- en <span class="term" tabindex="0" data-term="visio" data-context="Tweede meegeleverd diagramformaat.">Visio</span>-versies</td><td><span class="pill warn">leden</span></td></tr><tr><td><span class="term" tabindex="0" data-term="caudit" data-context="Beheerder.">CAUDIT</span></td><td>v3.1.0 met <span class="term" tabindex="0" data-term="trm" data-context="Het nieuwe model in deze versie.">Technology Reference Model</span></td><td><span class="pill warn">leden</span></td></tr><tr><td><span class="term" tabindex="0" data-term="ucisa" data-context="Britse partner.">UCISA</span></td><td>actuele versie op aanvraag; oud UK-model 2018 als ZIP</td><td><span class="pill ok2">deels open</span></td></tr><tr><td>Universiteitssites</td><td>beschrijvingen en voorbeelden (UCD, Edinburgh, Aalto)</td><td><span class="pill ok">open</span></td></tr><tr><td><span class="term" tabindex="0" data-term="eunis" data-context="Publiceert open papers over HERM.">EUNIS</span>-papers</td><td>analyses, lokalisatie, vertalingen</td><td><span class="pill ok">open</span></td></tr></tbody></table></div><div class="callout warn"><span class="tag">Over de download</span><p>Deze intro is gebaseerd op publieke pagina's. De <span class="term" tabindex="0" data-term="educause" data-context="Het kanaal waar de volledige ZIP staat.">EDUCAUSE</span>-ZIP vraagt een lidmaatschap en is hier niet ingezien. Gedetailleerde catalogi (alle <span class="term" tabindex="0" data-term="capability" data-context="Volledige lijst zit alleen in de ledenversie.">capabilities</span>, entiteiten en definities) staan alleen in die ZIP.</p><p>Tip: in de ZIP zitten <span class="term" tabindex="0" data-term="archimate" data-context="Het formaat waarin de modellen meekomen.">ArchiMate</span>-versies. Met een ledenaccount (bijvoorbeeld via een instelling) kun je die direct in <span class="term" tabindex="0" data-term="archi" data-context="De tool om ze te openen.">Archi</span> openen.</p></div></div></details><details class="sec" id="s-9"><summary><h2>De grootste valkuilen zijn <span class="term" tabindex="0" data-term="capability" data-context="Het begrip dat vaak verkeerd wordt toegepast.">capabilities</span> verwarren met processen of afdelingen, en het model ongewijzigd overnemen</h2></summary><div class="body"><ul><li><strong><span class="term" tabindex="0" data-term="capability" data-context="Vaak ten onrechte gelijkgesteld aan een organisatie-eenheid.">Capability</span> = afdeling.</strong> Dan reproduceer je het organogram en verlies je het stabiele anker.</li><li><strong><span class="term" tabindex="0" data-term="capability" data-context="Ook vaak verward met een procesbeschrijving.">Capability</span> = proces.</strong> 'Toelaten' is een <span class="term" tabindex="0" data-term="capability" data-context="Ook vaak verward met een procesbeschrijving.">capability</span>, 'aanmelding controleren in stap 3' een processtap.</li><li><strong>Te diep beginnen.</strong> Met bestuurders praat je op het bovenste niveau; anders verdrinkt het gesprek in ~185 kaartjes.</li><li><strong>Niet aanpassen.</strong> <span class="term" tabindex="0" data-term="herm" data-context="Het generieke startpunt dat aangepast moet worden.">HERM</span> is bedoeld als startpunt; de eigen instelling heeft andere accenten en namen.</li><li><strong>Nederlandse context vergeten.</strong> Zonder <span class="term" tabindex="0" data-term="hora" data-context="De Nederlandse referentie die de lokale context aanvult.">HORA</span> of eigen aanvulling mis je DUO, Studielink en de wettelijke ketens.</li></ul><div class="callout warn"><span class="tag">Onzeker</span><p>Of er al een Nederlandse vertaling van het <span class="term" tabindex="0" data-term="brm" data-context="Het model waarvan vertalingen bestaan.">Business Reference Model</span> is, kon ik niet vaststellen. De <span class="term" tabindex="0" data-term="eunis" data-context="Werkgroep die de vertalingen publiceert.">EUNIS</span> SIG noemt negen Europese vertalingen, zonder de talen in de gevonden bron.</p><p>Hoe <span class="term" tabindex="0" data-term="hora" data-context="De Nederlandse referentiearchitectuur waarvan de relatie open staat.">HORA</span> en <span class="term" tabindex="0" data-term="herm" data-context="Het internationale model.">HERM</span> formeel op elkaar aansluiten, heb ik niet in publieke bronnen gevonden.</p></div></div></details><details class="sec" id="s-10"><summary><h2>Bij opdrachtgevers in hbo en wo maakt <span class="term" tabindex="0" data-term="herm" data-context="Ingezet als versneller in adviestrajecten.">HERM</span> je sneller en geloofwaardiger, en het is een goede basis voor een eigen tool</h2><span class="pill ok2">voor Alex</span></summary><div class="body"><p>Drie concrete manieren om het in te zetten:</p><ul><li><strong>Quick scan:</strong> in twee workshops een <span class="term" tabindex="0" data-term="heatmap" data-context="Het tastbare resultaat van de quick scan.">heatmap</span> maken op het bovenste niveau van het businessmodel. Snel waardevol en goed te hergebruiken.</li><li><strong><span class="term" tabindex="0" data-term="aanbesteding" data-context="Situatie waarin het model als meetlat dient.">Aanbesteding</span> structureren:</strong> eisen voor een nieuw systeem ordenen per <span class="term" tabindex="0" data-term="capability" data-context="De indeling voor eisen en leveranciersvergelijking.">capability</span>, zodat je leveranciers eerlijk vergelijkt.</li><li><strong>Brug <span class="term" tabindex="0" data-term="mora" data-context="De Nederlandse referentie die jij kent.">MORA</span>/<span class="term" tabindex="0" data-term="hora" data-context="De hbo/wo-variant.">HORA</span>–<span class="term" tabindex="0" data-term="herm" data-context="Het internationale model.">HERM</span>:</strong> een mapping maken tussen de Nederlandse referentie en <span class="term" tabindex="0" data-term="herm" data-context="Het internationale model.">HERM</span>. Instellingen met internationale partners hebben daar baat bij.</li></ul><div class="callout key"><span class="tag">Vraag aan een opdrachtgever</span><p>'Welke vijf <span class="term" tabindex="0" data-term="capability" data-context="Het onderwerp van de prioriteringsvraag.">capabilities</span> moeten over drie jaar het sterkst zijn om jullie strategie waar te maken, en hoe scoren ze nu?'</p></div><details class="sub"><summary><span class="nr">10.1</span> <h3 class="sk">Idee voor een Claude Code-project</h3></summary><div class="body"><p>Bouw een kleine webapp die een capabilitycatalogus als CSV inleest, scores per <span class="term" tabindex="0" data-term="capability" data-context="De eenheid waarop de tool scoort.">capability</span> vastlegt en een <span class="term" tabindex="0" data-term="heatmap" data-context="Het belangrijkste scherm van de tool.">heatmap</span> tekent. Een agent kan daarna applicatielijsten aan <span class="term" tabindex="0" data-term="capability" data-context="De eenheid waarop de tool scoort.">capabilities</span> koppelen en een eerste rapport schrijven.</p><div class="callout warn"><span class="tag">Licentie</span><p>Lever de <span class="term" tabindex="0" data-term="herm" data-context="De data die je buiten de tool houdt.">HERM</span>-data niet mee in een betaald product; laat de klant zijn eigen exemplaar laden. <span class="term" tabindex="0" data-term="ccbyncsa" data-context="De reden om data en tool te scheiden.">CC BY-NC-SA</span> staat commercieel hergebruik niet toe.</p></div></div></details></div></details><details class="sec" id="s-11"><summary><h2>Begin bij de publieke uitleg van <span class="term" tabindex="0" data-term="ucisa" data-context="Publieke eerste kennismaking.">UCISA</span> en UCD, lees dan de <span class="term" tabindex="0" data-term="eunis" data-context="Verdieping via open papers.">EUNIS</span>-papers en vraag tot slot toegang tot de volledige modellen</h2></summary><div class="body"><ul><li><strong>Instap (15 min):</strong> de <span class="term" tabindex="0" data-term="herm" data-context="Het model waarover de pagina&#x27;s gaan.">HERM</span>-pagina van <span class="term" tabindex="0" data-term="ucisa" data-context="Publieke uitleg over het model.">UCISA</span> en die van UCD (met de acht <span class="term" tabindex="0" data-term="trm" data-context="Waarvan UCD de domeinen publiek noemt.">TRM</span>-domeinen).</li><li><strong>Verdieping (1 uur):</strong> <span class="term" tabindex="0" data-term="eunis" data-context="Uitgever van de papers.">EUNIS</span>-paper 'Business <span class="term" tabindex="0" data-term="capability" data-context="Onderwerp van de paper.">Capability</span> Models: current landscape and next steps' (2022) en recente lokalisatiepapers.</li><li><strong>Hands-on:</strong> toegang via <span class="term" tabindex="0" data-term="educause" data-context="Een van de toegangskanalen.">EDUCAUSE</span>, <span class="term" tabindex="0" data-term="caudit" data-context="Een ander toegangskanaal.">CAUDIT</span> of een instelling die lid is; open de <span class="term" tabindex="0" data-term="archimate" data-context="Formaat waarin je het model krijgt.">ArchiMate</span>-versie in <span class="term" tabindex="0" data-term="archi" data-context="Tool om ermee te werken.">Archi</span>.</li></ul></div></details></main>
+<footer id="bronnen"><div class="wrap"><h3>Bronnen</h3><ul><li><span class="term" tabindex="0" data-term="educause" data-context="Uitgever van de bron.">EDUCAUSE</span> Library — The Higher Education Reference Models (v3.0, ZIP voor leden). Primaire distributie; betrouwbaar.</li><li><span class="term" tabindex="0" data-term="ucisa" data-context="Uitgever van de bron.">UCISA</span> — About the Higher Education Reference Models. Versiegeschiedenis en gebruik; betrouwbaar (partner).</li><li><span class="term" tabindex="0" data-term="caudit" data-context="Beheerder en uitgever.">CAUDIT</span> — The <span class="term" tabindex="0" data-term="herm" data-context="Onderwerp van de aankondiging.">HERM</span> Version 3.1.0 is live. Aankondiging <span class="term" tabindex="0" data-term="trm" data-context="Onderwerp van de aankondiging.">Technology Reference Model</span>; primair.</li><li>University College Dublin IT Services — Higher Education Reference Models. Praktijkgebruik, <span class="term" tabindex="0" data-term="trm" data-context="Waarvan de domeinen op deze pagina staan.">TRM</span>-domeinen; betrouwbaar (gebruiker).</li><li>University of Edinburgh — <span class="term" tabindex="0" data-term="capability" data-context="Onderwerp van de pagina.">Capability</span> Modelling. Praktijkvoorbeelden; betrouwbaar (gebruiker).</li><li>Edge (NJ) — The <span class="term" tabindex="0" data-term="herm" data-context="Onderwerp van de bron.">HERM</span> / Creating Pathways for Streamlined Procurement. Licentie en herkomst; secundair, consortium dat <span class="term" tabindex="0" data-term="herm" data-context="Onderwerp van de bron.">HERM</span> aanbeveelt.</li><li><span class="term" tabindex="0" data-term="eunis" data-context="Uitgevende vereniging.">EUNIS</span>-papers (EasyChair 2022, 2025) en CEUR-WS — analyses, vertalingen, aantal <span class="term" tabindex="0" data-term="capability" data-context="Geteld in een van de papers.">capabilities</span>; wetenschappelijk, versie-afhankelijk.</li></ul></div></footer>
+<div class="fold-controls"><button type="button" data-fold="open">Alles open</button><button type="button" data-fold="dicht">Alles dicht</button></div>
+<div class="wrap">
+<details class="sec" id="begrippen">
+  <summary><h2>Begrippen</h2><span class="small">alfabetisch · klik open voor uitleg</span></summary>
+  <div class="body"><div id="begrippen-lijst"></div></div>
+</details>
+</div>
+<dialog id="term-dialog" class="term-dialog" aria-label="Toelichting begrip">
+  <div class="dlg-head"><button type="button" class="dlg-close" aria-label="Sluiten">✕</button></div>
+  <div class="dlg-body"></div>
+</dialog>
+<script>
+const BEGRIPPEN = {
+ "herm": {
+  "term": "HERM",
+  "voluit": "Higher Education Reference Models",
+  "definitie": "Set sectorbrede referentiemodellen voor het hoger onderwijs: business-, data-, applicatie- en technologiemodellen plus een Business Model Canvas.",
+  "kort": "Een 'MORA voor universiteiten', maar internationaal en capability-gedreven.",
+  "algemeen": "Beheerd door een werkgroep binnen CAUDIT, mondiaal gedragen door UCISA, EDUCAUSE en EUNIS. Volgens EDUCAUSE gebruikt door meer dan duizend instellingen.",
+  "uitwerking": [
+   {
+    "titel": "Meervoud",
+    "tekst": "Officieel heet het 'Reference Models' (meervoud): het is een familie van modellen, niet één model."
+   },
+   {
+    "titel": "Versies",
+    "tekst": "v1 2016, v2 2019, v2.6 2021 (mondiale lancering), v3.0 februari 2024, v3.1 met Technology Reference Model. Een v4 met open-access platform is aangekondigd."
+   }
+  ]
+ },
+ "caudit": {
+  "term": "CAUDIT",
+  "voluit": "Council of Australasian University Directors of Information Technology",
+  "definitie": "Vereniging van IT-directeuren van universiteiten in Australië, Nieuw-Zeeland en omgeving.",
+  "algemeen": "Eigenaar en curator van HERM via de HERM Working Group in de Enterprise Architecture Community of Practice."
+ },
+ "ucisa": {
+  "term": "UCISA",
+  "definitie": "Britse vereniging voor IT en informatievoorziening in het (hoger) onderwijs.",
+  "algemeen": "Partner in HERM; publiceerde in 2018 een eigen UK-capabilitymodel op basis van HERM v1. Leden kunnen de actuele HERM aanvragen."
+ },
+ "educause": {
+  "term": "EDUCAUSE",
+  "definitie": "Amerikaanse non-profitvereniging voor IT in het hoger onderwijs.",
+  "algemeen": "Distribueert HERM via de EDUCAUSE Library (download alleen voor leden). De architectengroep ITANA werkt mee."
+ },
+ "eunis": {
+  "term": "EUNIS",
+  "voluit": "European University Information Systems",
+  "definitie": "Europese vereniging voor informatiesystemen in het hoger onderwijs.",
+  "algemeen": "Sinds 2022 partner in HERM. De Enterprise Architecture SIG werkt aan Europese vertalingen en lokalisatie."
+ },
+ "fromhereon": {
+  "term": "FromHereOn",
+  "definitie": "Australisch architectuuradviesbureau (voorheen enterprisearchitects.com).",
+  "algemeen": "Leverde de basismodellen die in 2016 aan CAUDIT zijn overgedragen als HERM v1."
+ },
+ "brm": {
+  "term": "Business Reference Model",
+  "voluit": "Business Reference Model (BRM)",
+  "definitie": "Het HERM-model met de business capabilities van een hogeronderwijsinstelling, gegroepeerd in Learning & Teaching, Research en Enabling.",
+  "kort": "Het hart van HERM; vroeger Business Capability Model (BCM) genoemd.",
+  "algemeen": "Een EUNIS-paper telt circa 185 capabilities; het exacte aantal verschilt per versie."
+ },
+ "bcm": {
+  "term": "Business Capability Model",
+  "voluit": "Business Capability Model (BCM)",
+  "definitie": "Oude naam van het Business Reference Model van HERM.",
+  "algemeen": "In veel bronnen en bij UCISA nog de gangbare naam."
+ },
+ "drm": {
+  "term": "Data Reference Model",
+  "voluit": "Data Reference Model (DRM)",
+  "definitie": "Conceptueel datamodel van HERM: de 'zelfstandige naamwoorden' van het hoger onderwijs als high-level entiteiten, gegroepeerd in topics.",
+  "algemeen": "Bedoeld om data in informatiebronnen te herkennen en eigenaarschap, datakwaliteitsrisico's en opslaglocatie te bepalen."
+ },
+ "arm": {
+  "term": "Application Reference Model",
+  "voluit": "Application Reference Model (ARM)",
+  "definitie": "HERM-model met IT- of applicatiecapabilities, ingedeeld in Learning & Teaching, Research en Enabling.",
+  "algemeen": "Sinds v3.0 onderdeel van de distributie. UCD gebruikt het als IT Capability Model."
+ },
+ "trm": {
+  "term": "Technology Reference Model",
+  "voluit": "Technology Reference Model (TRM)",
+  "definitie": "HERM-model met technologiecapabilities in acht domeinen, van End-User Computing tot Cybersecurity.",
+  "algemeen": "Toegevoegd in v3.1.0; die versie is in eerste instantie voor CAUDIT-leden."
+ },
+ "bmc": {
+  "term": "Business Model Canvas",
+  "definitie": "Eén-pagina-overzicht van hoe een organisatie waarde creëert: klanten, proposities, partners, middelen, kosten en opbrengsten.",
+  "algemeen": "Oorspronkelijk van Osterwalder. HERM voegde in v2.6 een eigen variant voor het hoger onderwijs toe, voor scenarioplanning en het bespreken van strategische drivers."
+ },
+ "capability": {
+  "term": "capability",
+  "definitie": "Wat een organisatie kan doen om een bepaald resultaat te bereiken, los van hoe, door wie en met welk systeem.",
+  "kort": "Combinatie van mensen, proces, informatie en technologie die samen een resultaat opleveren.",
+  "algemeen": "Een capability is stabieler dan processen of organisatie-eenheden; daarom geschikt als anker voor heatmaps en investeringskeuzes."
+ },
+ "core": {
+  "term": "core capabilities",
+  "definitie": "Capabilities die direct het primaire proces dienen: Learning & Teaching en Research.",
+  "algemeen": "Voorbeelden volgens UCD: Curriculum Management, Student Admission, Research Opportunities & Planning."
+ },
+ "enabling": {
+  "term": "enabling capabilities",
+  "definitie": "Capabilities die de instelling draaiende houden, zoals HR, financiën, juridische zaken en bibliotheek."
+ },
+ "recipe": {
+  "term": "Recipe Cards",
+  "definitie": "Kaartjes per capability in HERM v3 die uitleggen wat de capability omvat en hoe je hem toepast."
+ },
+ "heatmap": {
+  "term": "heatmap",
+  "definitie": "Capabilitykaart waarin elke capability een kleur krijgt op basis van een score, zoals volwassenheid of strategisch belang.",
+  "algemeen": "Geen onderdeel van HERM zelf, wel de meest gebruikte manier om er een gesprek mee te voeren."
+ },
+ "ccbyncsa": {
+  "term": "CC BY-NC-SA",
+  "voluit": "Creative Commons Attribution-NonCommercial-ShareAlike",
+  "definitie": "Licentie: vrij gebruik met bronvermelding, niet commercieel, afgeleid werk onder dezelfde licentie.",
+  "algemeen": "HERM valt volgens Edge onder CC BY-NC-SA 4.0."
+ },
+ "hora": {
+  "term": "HORA",
+  "voluit": "Hoger Onderwijs Referentie Architectuur",
+  "definitie": "Nederlandse referentiearchitectuur voor het hoger onderwijs, beheerd door SURF en het Architectenberaad HO.",
+  "algemeen": "Het Nederlandse zusje van MORA voor hbo en wo."
+ },
+ "mora": {
+  "term": "MORA",
+  "voluit": "MBO Referentie Architectuur",
+  "definitie": "Referentiearchitectuur voor de mbo-sector.",
+  "algemeen": "Bekend begrip (anker). Alex heeft er inhoudelijk mee gewerkt; HERM is te lezen als de internationale tegenhanger voor het hoger onderwijs."
+ },
+ "surf": {
+  "term": "SURF",
+  "definitie": "Coöperatie van Nederlandse onderwijs- en onderzoeksinstellingen voor ICT."
+ },
+ "archimate": {
+  "term": "ArchiMate",
+  "definitie": "Open modelleertaal voor enterprise architecture van The Open Group.",
+  "algemeen": "Bekend begrip (anker). De HERM-modellen volgen grofweg de ArchiMate-lagen; de ZIP bevat ook ArchiMate-versies."
+ },
+ "togaf": {
+  "term": "TOGAF",
+  "voluit": "The Open Group Architecture Framework",
+  "definitie": "Framework en methode voor enterprise architecture.",
+  "algemeen": "Bekend begrip (anker). HERM levert sectorinhoud voor de fasen B tot en met D van de ADM."
+ },
+ "adm": {
+  "term": "ADM",
+  "voluit": "Architecture Development Method",
+  "definitie": "De fasecyclus (Preliminary, A–H) van TOGAF.",
+  "algemeen": "Bekend begrip (anker)."
+ },
+ "archi": {
+  "term": "Archi",
+  "definitie": "Gratis open-source modelleertool voor ArchiMate.",
+  "algemeen": "Bekend begrip. Hiermee kun je de ArchiMate-versie van HERM openen."
+ },
+ "visio": {
+  "term": "Visio",
+  "definitie": "Diagramtool van Microsoft."
+ },
+ "lexicon": {
+  "term": "begrippenkader",
+  "definitie": "Vastgelegde set termen met definities en relaties, vaak met een metamodel.",
+  "algemeen": "Bekend begrip (anker)."
+ },
+ "header": {
+  "term": "header-bestand",
+  "definitie": "In C een .h-bestand met declaraties: wat er bestaat, zonder implementatie.",
+  "algemeen": "Bekend begrip (anker)."
+ },
+ "aanbesteding": {
+  "term": "aanbesteding",
+  "definitie": "Formele inkoopprocedure, in het publieke onderwijs vaak Europees verplicht boven een drempelbedrag."
+ }
+};
+</script>
+<script>
+
+(function () {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const label = b => b.voluit ? `${esc(b.term)} <span class="voluit">(${esc(b.voluit)})</span>` : esc(b.term);
+  const toelichting = s => esc(s || "(geen toelichting opgegeven)");
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 1. Alineaverwijzing = kopjespad van de omliggende details (B2a) */
+  const BLOK = "p, li, td, th, summary, figcaption, dd, dt, blockquote";
+  function kop(d) {
+    const s = d.querySelector(":scope > summary"); if (!s) return "";
+    const t = (s.querySelector("h2, h3") || s).textContent.replace(/\s+/g, " ").trim();
+    return t.length > 60 ? t.slice(0, 57).trimEnd() + "…" : t;
+  }
+  function alineaPad(el) {
+    const delen = [];
+    for (let d = el.closest("details"); d; d = d.parentElement?.closest("details")) delen.unshift(kop(d));
+    if (delen.some(Boolean)) return delen.filter(Boolean).join(" › ");
+    if (el.closest("header")) return "Kop van het document";
+    if (el.closest("footer")) return "Bronnen";
+    return "Document";
+  }
+
+  /* 2. Voorkomens verzamelen. data-context is de enige bron van de alinea-specifieke
+        toelichting; popup en begrippen-sectie lezen allebei hieruit. */
+  const voorkomens = {};   // begrip-id → [{ el, blok, ids, pad, context }]
+  const regelVan = {};     // id van een voorkomen → id van zijn regel in de begrippen-sectie
+  let nr = 0;
+  document.querySelectorAll(".term").forEach(el => {
+    if (el.closest("#begrippen, #term-dialog, .term-tip")) return;
+    const id = el.dataset.term;
+    if (!BEGRIPPEN[id]) { console.warn("Onbekend begrip:", id, el); return; }
+    const context = (el.dataset.context || "").trim();
+    if (!context) console.warn("Ontbrekende data-context:", id, el);
+    if (!el.id) el.id = "vk-" + (++nr);
+    const blok = el.closest(BLOK) || el.parentElement;
+    const lijst = voorkomens[id] || (voorkomens[id] = []);
+    const zelfdeAlinea = lijst.filter(v => v.blok === blok);
+    const gelijk = zelfdeAlinea.find(v => v.context === context);
+    if (gelijk) { gelijk.ids.push(el.id); regelVan[el.id] = "regel-" + gelijk.el.id; return; }
+    if (zelfdeAlinea.length) console.warn("Afwijkende data-context binnen één alinea:", id, el);
+    lijst.push({ el, blok, ids: [el.id], pad: alineaPad(el), context });
+    regelVan[el.id] = "regel-" + el.id;
+  });
+  Object.keys(BEGRIPPEN).forEach(id => { if (!voorkomens[id]) console.warn("Begrip komt niet voor in de tekst:", id); });
+
+  /* 3. Begrippen-sectie renderen */
+  const renderItems = (items, depth) => (items || []).map(it =>
+    `<details class="sub laag${depth}"><summary>${esc(it.titel)}</summary><div class="body"><p>${esc(it.tekst)}</p>${renderItems(it.sub, depth + 1)}</div></details>`).join("");
+  const renderGebruik = id => {
+    const lijst = voorkomens[id] || []; if (!lijst.length) return "";
+    const totaal = lijst.reduce((n, v) => n + v.ids.length, 0);
+    return `<p><strong>Gebruik in dit document</strong> <span class="vk-n">(${totaal}×)</span></p><ul class="vk-lijst">` +
+      lijst.map(v => `<li id="regel-${v.el.id}"><a href="#${v.el.id}" class="naar-voorkomen" data-vk="${v.el.id}">${esc(v.pad)}</a>` +
+        `${v.ids.length > 1 ? ` <span class="vk-n">(${v.ids.length}× in deze alinea)</span>` : ""}: ${toelichting(v.context)}</li>`).join("") + "</ul>";
+  };
+  const host = document.getElementById("begrippen-lijst");
+  if (host) host.innerHTML = Object.entries(BEGRIPPEN)
+    .sort((a, b) => a[1].term.localeCompare(b[1].term, "nl"))
+    .map(([id, b]) => `<details class="sub begrip-item" id="begrip-${id}"><summary>${label(b)}</summary><div class="body">
+        <p><strong>Definitie:</strong> ${esc(b.definitie)}</p>${b.kort ? `<p>${esc(b.kort)}</p>` : ""}
+        <p><strong>Algemeen:</strong> ${esc(b.algemeen)}</p>${renderGebruik(id)}${renderItems(b.uitwerking, 3)}</div></details>`).join("");
+
+  /* 4. Tooltip */
+  const tip = document.createElement("div");
+  tip.className = "term-tip"; tip.setAttribute("role", "tooltip"); tip.id = "term-tip";
+  document.body.appendChild(tip);
+  let current = null, hideTimer = null;
+
+  function showTip(el) {
+    const b = BEGRIPPEN[el.dataset.term]; if (!b) return;
+    clearTimeout(hideTimer); current = el;
+    tip.innerHTML = `<strong>${label(b)}</strong><p>${esc(b.definitie)}</p>${b.kort ? `<p class="kort">${esc(b.kort)}</p>` : ""}<button type="button" class="meer-info">meer info</button>`;
+    tip.classList.add("open");
+    el.setAttribute("aria-describedby", "term-tip");
+    const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+    const left = Math.min(Math.max(8, r.left), innerWidth - t.width - 8);
+    let top = r.bottom + 6;
+    if (top + t.height > innerHeight - 8) top = r.top - t.height - 6;
+    tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
+  }
+  function hideTip() { tip.classList.remove("open"); current?.removeAttribute("aria-describedby"); current = null; }
+  const hideSoon = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, 250); };
+
+  document.addEventListener("mouseover", e => {
+    const el = e.target.closest(".term");
+    if (el) showTip(el); else if (e.target.closest(".term-tip")) clearTimeout(hideTimer);
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest(".term, .term-tip") && !e.relatedTarget?.closest?.(".term, .term-tip")) hideSoon();
+  });
+  document.addEventListener("focusin", e => { const el = e.target.closest(".term"); if (el) showTip(el); });
+  document.addEventListener("focusout", e => { if (e.target.closest(".term") && !e.relatedTarget?.closest?.(".term-tip")) hideSoon(); });
+
+  /* 5. Popup */
+  const dlg = document.getElementById("term-dialog");
+  const body = dlg.querySelector(".dlg-body");
+  function openPopup(el) {
+    const id = el.dataset.term, b = BEGRIPPEN[id]; if (!b) return;
+    body.innerHTML = `<h3>${label(b)}</h3>
+      <h4>Definitie</h4><p>${esc(b.definitie)}</p>${b.kort ? `<p>${esc(b.kort)}</p>` : ""}
+      <h4>Algemeen</h4><p>${esc(b.algemeen)}</p>
+      <h4>In deze alinea</h4><p class="vk-pad">${esc(alineaPad(el))}</p><p>${toelichting((el.dataset.context || "").trim())}</p>
+      <p style="margin-top:1rem"><a href="#begrip-${id}" class="naar-begrip" data-id="${id}" data-vk="${el.id}">Naar de begrippensectie ↓</a></p>`;
+    hideTip(); dlg.showModal(); body.scrollTop = 0;
+  }
+
+  /* 6. Navigatie heen (popup → begrippen-sectie) en terug (begrippen-sectie → tekst) */
+  function openTot(el) { for (let d = el.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true; }
+  function oplichten(...els) {
+    document.querySelectorAll(".flash").forEach(x => x.classList.remove("flash"));
+    els.filter(Boolean).forEach(x => { void x.offsetWidth; x.classList.add("flash"); });
+  }
+  function gotoBegrip(id, vk) {
+    const target = document.getElementById("begrip-" + id); if (!target) return;
+    openTot(target);
+    target.querySelector(":scope > summary")?.focus({ preventScroll: true });
+    hideTip();   /* dlg.close() gaf de focus terug aan het begrip in de tekst, wat de tooltip opende */
+    const regel = vk ? document.getElementById(regelVan[vk]) : null;
+    (regel || target).scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: regel ? "center" : "start" });
+    oplichten(target, regel);
+  }
+  function gotoVoorkomen(vk) {
+    const el = document.getElementById(vk); if (!el) return;
+    openTot(el);
+    el.focus({ preventScroll: true }); hideTip();
+    el.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "center" });
+    oplichten(el);
+  }
+
+  document.addEventListener("click", e => {
+    const meer = e.target.closest(".meer-info");
+    if (meer && current) { e.preventDefault(); openPopup(current); return; }
+    const naar = e.target.closest(".naar-begrip");
+    if (naar) { e.preventDefault(); dlg.close(); gotoBegrip(naar.dataset.id, naar.dataset.vk); return; }
+    const terug = e.target.closest(".naar-voorkomen");
+    if (terug) { e.preventDefault(); gotoVoorkomen(terug.dataset.vk); return; }
+    const el = e.target.closest(".term");
+    if (el) { e.preventDefault(); e.stopPropagation(); openPopup(el); return; }
+    if (!e.target.closest(".term-tip")) hideTip();
+  }, true);
+  document.addEventListener("keydown", e => {
+    const el = e.target.closest?.(".term");
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPopup(el); }
+    if (e.key === "Escape") hideTip();
+  });
+  dlg.querySelector(".dlg-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
+
+</script>
+<!-- Bewust niet als begrip opgenomen: Learning &amp; Teaching / Research / Enabling (namen van modelgroepen, uitgelegd via core/enabling capabilities), Charles Sturt University (eigennaam, eenmalig), ITANA (alleen in begripsuitleg), DUO/Studielink/BRON (bekend bij Alex, alleen als voorbeeld genoemd), ZIP (gewoon bestandsformaat), Osterwalder (alleen in begripsuitleg) -->
+<script>
+document.querySelectorAll(".fold-controls button").forEach(b => b.addEventListener("click", () => {
+  const open = b.dataset.fold === "open";
+  document.querySelectorAll("details").forEach(d => d.open = open);
+}));
+/* interne links (#id) openen de dichtgeklapte secties rond het doel */
+function openRond(id) {
+  const t = id && document.getElementById(id); if (!t) return;
+  for (let d = t.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && !a.matches(".naar-begrip, .naar-voorkomen")) openRond(decodeURIComponent(a.getAttribute("href").slice(1)));
+});
+if (location.hash) openRond(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body></html>
